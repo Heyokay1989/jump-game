@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>跳一跳小游戏</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="game-wrap">
+    <header class="game-header">
+      <div>
+        <h1>跳一跳</h1>
+        <p>按左右键移动，按空格跳跃；按得越快，跳得越高，别被危险平台击中。</p>
+      </div>
+      <div class="hud">
+        <div>分数 <span id="score">0</span></div>
+        <div>最高 <span id="best">0</span></div>
+        <div>关卡 <span id="level">1</span></div>
+      </div>
+    </header>
+
+    <div class="game-panel">
+      <div class="skin-picker" aria-label="角色选择">
+        <button class="skin-btn active" data-skin="block">黑色方块</button>
+        <button class="skin-btn" data-skin="dog">小狗</button>
+        <button class="skin-btn" data-skin="cat">猫猫</button>
+        <button class="skin-btn" data-skin="egg">蛋仔</button>
+      </div>
+      <canvas id="gameCanvas" width="420" height="900"></canvas>
+      <div id="overlay" class="overlay">
+        <h2 id="overlayTitle">准备开始</h2>
+        <p id="overlayText">点击开始游戏，尽可能拿到更高分。</p>
+        <button id="startButton" class="btn">开始游戏</button>
+        <button id="levelSelectBtn" class="btn btn-outline">选择关卡</button>
+      </div>
+      <div id="levelSelect" class="overlay hidden">
+        <p class="level-select-title">选择关卡</p>
+        <p class="level-subtext">绿色已通关 · 蓝色可挑战 · 灰色未解锁</p>
+        <div id="levelGrid" class="level-grid"></div>
+        <button id="closeLevelBtn" class="btn btn-outline">返回</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
